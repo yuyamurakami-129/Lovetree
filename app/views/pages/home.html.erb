@@ -1,0 +1,40 @@
+<div class="home-wrapper">
+
+  <h2 class="home-title">ようこそ 💗 <%= current_user.name if user_signed_in? %></h2>
+
+  <!-- カード1：パートナー情報 -->
+  <div class="card">
+    <h3 class="card-title"><i class="fas fa-user-friends"></i> パートナー</h3>
+    <% if current_user&.partner %>
+      <p class="card-text">あなたのパートナー：<strong><%= current_user.partner.name %></strong></p>
+      <%= link_to "パートナー設定を変更", partner_user_path, class: "card-btn" %>
+    <% else %>
+      <p class="card-text">まだパートナーが設定されていません</p>
+      <%= link_to "パートナーを設定する", partner_user_path, class: "card-btn" %>
+    <% end %>
+  </div>
+
+  <!-- カード2：行動登録 -->
+  <div class="card">
+    <h3 class="card-title"><i class="fas fa-pencil-alt"></i> 愛情行動を登録</h3>
+    <p class="card-text">日常の「ありがとう」「手伝い」「優しさ」を記録しよう</p>
+    <%= link_to "行動を登録する", new_affection_action_path, class: "card-btn" %>
+  </div>
+
+  <!-- カード3：木の成長 -->
+<div class="card">
+  <h3 class="card-title"><i class="fas fa-tree"></i> あなたの木</h3>
+
+  <% if user_signed_in? %>
+    <p class="card-text">
+      愛情レベル：<strong><%= current_user.affection_points %></strong> pt
+    </p>
+    <%= link_to "木を見る", tree_path, class: "card-btn" %>
+  <% else %>
+    <p class="card-text">ログインすると木が育ちます</p>
+    <%= link_to "ログインする", new_user_session_path, class: "card-btn" %>
+  <% end %>
+</div>
+
+
+</div>

@@ -1,0 +1,43 @@
+<h1>管理者ダッシュボード</h1>
+
+<h2>ユーザー一覧</h2>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>名前</th>
+    <th>Email</th>
+    <th>パートナー</th>
+    <th>ポイント</th>
+  </tr>
+  <% @users.each do |u| %>
+    <tr>
+      <td><%= u.id %></td>
+      <td><%= u.name %></td>
+      <td><%= u.email %></td>
+      <td><%= u.partner&.name || "未設定" %></td>
+      <td><%= u.affection_points %></td>
+    </tr>
+  <% end %>
+</table>
+
+<h2>行動記録一覧</h2>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>ユーザー</th>
+    <th>パートナー</th>
+    <th>タイトル</th>
+    <th>スコア</th>
+    <th>日時</th>
+  </tr>
+  <% @actions.each do |a| %>
+    <tr>
+      <td><%= a.id %></td>
+      <td><%= a.user.name %></td>
+      <td><%= a.user.partner&.name %></td>
+      <td><%= a.title %></td>
+      <td><%= a.score %></td>
+      <td><%= a.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+    </tr>
+  <% end %>
+</table>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>LoveTree</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+
+    <!-- ▼ FontAwesome（アイコン） -->
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-wM90pG0O2QXN6UxJ9Y0IW3z5kMNs3jF4J3zr8n2u2prXvdCMSuVL4P1N1grj0KpKz5AqkDawhvj1XHlzN3k9bw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #fdfdfd;
+      }
+
+      .container {
+        padding: 16px;
+      }
+
+      /* ▼ 新ナビゲーションバー */
+      nav.nav-bar {
+        display: flex;
+        justify-content: space-around;
+        background: #ff8ba7;
+        padding: 10px 0;
+        color: white;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      nav .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: white;
+        text-decoration: none;
+        font-size: 11px;
+      }
+
+      nav .nav-item i {
+        font-size: 18px;
+        margin-bottom: 3px;
+      }
+
+      nav .logout {
+        opacity: 0.85;
+      }
+      
+  .logout-form {
+    margin: 0;
+    padding: 0;
+  }
+
+  .logout-form button {
+    background: none;
+    border: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .home-wrapper {
+  padding-top: 10px;
+}
+
+.home-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  text-align: center;
+  color: #444;
+}
+
+.card {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  margin-bottom: 18px;
+}
+
+.card-title {
+  font-size: 16px;
+  margin-bottom: 8px;
+  color: #ff4f79;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-text {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+.card-btn {
+  display: inline-block;
+  background: #ff8ba7;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.card-btn:hover {
+  background: #ff7a98;
+}
+
+.admin-guest-btn {
+  background: none;
+  border: none;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.admin-guest-btn i {
+  font-size: 18px;
+  margin-bottom: 3px;
+}
+
+.error-messages {
+  background: #ffe5e5;
+  border-left: 4px solid #ff4f79;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+}
+
+.error-messages ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.error-messages li {
+  color: #c70039;
+  font-size: 14px;
+}
+
+.error-box {
+  background: #ffe5e5;
+  color: #d8000c;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+
+
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ▼ スマホ最適化ナビ -->
+    <nav class="nav-bar">
+      <% if user_signed_in? %>
+        <%= link_to root_path, class: "nav-item" do %>
+          <i class="fas fa-home"></i><span>ホーム</span>
+        <% end %>
+
+        <%= link_to new_affection_action_path, class: "nav-item" do %>
+          <i class="fas fa-pencil-alt"></i><span>行動</span>
+        <% end %>
+
+        <%= link_to tree_path, class: "nav-item" do %>
+          <i class="fas fa-tree"></i><span>木</span>
+        <% end %>
+
+        <%= link_to partner_user_path, class: "nav-item" do %>
+          <i class="fas fa-user-friends"></i><span>パートナー</span>
+        <% end %>
+
+        <%= form_with url: custom_logout_path, method: :delete, local: true, class: "nav-item logout logout-form" do %>
+          <button type="submit">
+            <i class="fas fa-sign-out-alt"></i><span>ログアウト</span>
+          </button>
+        <% end %>
+
+
+      <% else %>
+        <%= link_to new_user_session_path, class: "nav-item" do %>
+          <i class="fas fa-sign-in-alt"></i><span>ログイン</span>
+        <% end %>
+
+        <%= link_to new_user_registration_path, class: "nav-item" do %>
+          <i class="fas fa-user-plus"></i><span>登録</span>
+        <% end %>
+
+        <!-- ★ 管理者ゲストログイン（追加） -->
+        <%= button_to admin_guest_login_path,
+              method: :post,
+              form: { class: "nav-item" },
+               class: "admin-guest-btn" do %>
+            <i class="fas fa-user-shield"></i>
+            <span>管理者ゲスト</span>
+        <% end %>
+      <% end %>
+    </nav>
+
+    <div class="flash-messages">
+      <% if notice.present? %>
+        <div class="flash notice"><%= notice %></div>
+      <% end %>
+
+      <% if alert.present? %>
+        <div class="flash alert"><%= alert %></div>
+      <% end %>
+    </div>
+
+
+    <div class="container">
+      <%= yield %>
+    </div>
+  </body>
+</html>

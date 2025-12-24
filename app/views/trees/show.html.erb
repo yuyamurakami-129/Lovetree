@@ -1,0 +1,23 @@
+<div class="text-center mt-6">
+
+  <h2 class="text-2xl font-bold mb-4"><%= current_user.email %> さんの木</h2>
+  <p class="mb-6">評価されるほど木が育ちます 🌱✨</p>
+
+  <% affection_points = current_user.affection_points || 0 %>
+
+  <div class="tree-container">
+    <% if affection_points < 10 %>
+      <%= image_tag "tree_stage1.png", class: "tree-grow" %>
+    <% elsif affection_points < 30 %>
+      <%= image_tag "tree_stage2.png", class: "tree-grow" %>
+    <% elsif affection_points < 60 %>
+      <%= image_tag "tree_stage3.png", class: "tree-grow" %>
+    <% else %>
+      <%= image_tag "tree_stage4.png", class: "tree-grow" %>
+    <% end %>
+  </div>
+
+  <p class="mt-4 text-lg font-bold">現在の愛情ポイント：<%= affection_points %> pt</p>
+
+  <%= link_to "行動一覧へ", affection_actions_path, class: "text-blue-600 underline mt-6 block" %>
+</div>

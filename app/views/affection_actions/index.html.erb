@@ -1,0 +1,28 @@
+<h2 class="text-2xl font-bold mb-4">行動一覧</h2>
+
+<% @actions.each do |action| %>
+  <div class="border p-4 mb-3 rounded bg-white shadow">
+
+    <p class="text-lg font-bold"><%= action.title %></p>
+    <p><%= action.description %></p>
+
+    <!-- ✅ 状態表示 -->
+    <% if action.score.present? %>
+      <p class="text-green-600 font-bold mt-2">
+        ✅ 評価済み（<%= action.score %> 点）
+      </p>
+    <% else %>
+      <p class="text-red-500 font-bold mt-2">
+        🚨 未評価
+      </p>
+    <% end %>
+
+    <!-- ✅ 評価ボタン（未評価 × パートナーのみ表示） -->
+    <% if action.score.blank? && action.partner == current_user %>
+      <%= link_to "評価する",
+                 affection_action_path(action),
+                 class: "inline-block mt-3 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600" %>
+    <% end %>
+
+  </div>
+<% end %>

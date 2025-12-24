@@ -1,0 +1,53 @@
+ja:
+  activerecord:
+    models:
+      user: ユーザー
+      affection_action: 行動
+
+    attributes:
+      user:
+        name: 名前
+        email: メールアドレス
+        password: パスワード
+        affection_points: 愛情ポイント
+        admin: 管理者フラグ
+        partner: パートナー
+
+      affection_action:
+        title: タイトル
+        description: 内容
+        score: 評価
+        user: ユーザー
+        partner: パートナー
+
+    errors:
+      messages:
+        blank: "を入力してください"
+        too_long: "は%{count}文字以内で入力してください"
+        greater_than_or_equal_to: "は%{count}以上の値にしてください"
+        less_than_or_equal_to: "は%{count}以下の値にしてください"
+        inclusion: "は一覧にありません"
+
+  # Devise（ログインまわり）
+  devise:
+    failure:
+      not_found_in_database: "メールアドレスまたはパスワードが違います"
+      invalid: "メールアドレスまたはパスワードが違います"
+      unauthenticated: "ログインしてください"
+    sessions:
+      signed_in: "ログインしました"
+      signed_out: "ログアウトしました"
+    registrations:
+      signed_up: "アカウントを作成しました"
+      updated: "アカウント情報を更新しました"
+      destroyed: "アカウントを削除しました"
+
+  # 共通
+  errors:
+    format: "%{attribute}%{message}"
+
+  helpers:
+    submit:
+      create: "登録する"
+      update: "更新する"
+

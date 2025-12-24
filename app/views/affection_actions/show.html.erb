@@ -1,0 +1,37 @@
+<!-- app/views/actions/show.html.erb -->
+
+<p>デバッグ：この画面は show です</p>
+
+<h2><%= @action.title %></h2>
+<p><%= @action.description %></p>
+
+<!-- エラーメッセージ -->
+<% if @action.errors.any? %>
+  <div class="error-box">
+    <ul>
+      <% @action.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<hr>
+
+<%= form_with url: evaluate_affection_action_path(@action), method: :patch, local: true do |f| %>
+  <div>
+    <%= label_tag "affection_action[score]", "評価（1〜5点）" %><br>
+    <%= select_tag "affection_action[score]",
+          options_for_select([[1,1],[2,2],[3,3],[4,4],[5,5]]),
+          class: "border rounded p-2" %>
+  </div>
+
+  <%= f.submit "評価する", class: "btn btn-primary mt-2" %>
+<% end %>
+
+<hr>
+
+<% if @action.score.present? %>
+  <p>この行動への評価：<%= @action.score %> 点</p>
+<% end %>
+
